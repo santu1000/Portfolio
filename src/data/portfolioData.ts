@@ -40,7 +40,7 @@ export const PROFILE = {
   emailHref: 'mailto:santu814freedom@gmail.com',
   githubUrl: 'https://github.com/santu1000',
   linkedinUrl: 'https://www.linkedin.com/in/santosh-badiger-805317371/',
-  resumePath: '/resume.pdf',
+  resumePath: './resume.pdf',
   availability: 'Open to software & AI engineering opportunities',
 };
 
