@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Santosh Badiger — Information Science Engineer &amp; Software Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Santosh S. Badiger, an Information Science and Engineering graduate from Karnataka, India, building practical software, AI-powered applications, Android apps, and accessible technology."
+    />
+    <meta
+      name="keywords"
+      content="Santosh Badiger, Information Science Engineer, Software Developer, Python, AI, Gemini API, Android, React, Karnataka, India"
+    />
+    <meta name="author" content="Santosh S. Badiger" />
+    <meta name="theme-color" content="#F5F3ED" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Santosh Badiger — Information Science Engineer &amp; Software Developer" />
+    <meta
+      property="og:description"
+      content="Building useful things with code & curiosity. Practical software, AI integrations, and accessible technology."
+    />
+
+    <!-- Favicon (minimalist architectural monogram SVG) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F5F3ED'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23252823' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='600' font-size='26' fill='%23252823'%3ESB%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Fonts: Space Grotesk, Inter, IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Prevent flash of wrong theme before React mounts
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme');
+          if (stored === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else if (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-[#A6A995]/40 selection:text-[#252823] dark:selection:bg-[#727967]/50 dark:selection:text-[#EAE7DF]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

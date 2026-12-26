@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #F5F3ED;
+  --bg-secondary: #E5E2D8;
+  --bg-elevated: #FAF8F3;
+  --accent: #A6A995;
+  --accent-deep: #727967;
+  --text-primary: #252823;
+  --text-secondary: #777970;
+  --border-subtle: rgba(37, 40, 35, 0.14);
+  --border-strong: rgba(37, 40, 35, 0.28);
+  --shadow-editorial: 0 12px 32px -18px rgba(37, 40, 35, 0.14);
+}
+
+.dark {
+  --bg-primary: #171915;
+  --bg-secondary: #20231D;
+  --bg-elevated: #1D201A;
+  --accent: #9EA48E;
+  --accent-deep: #B5BC9F;
+  --text-primary: #EAE7DF;
+  --text-secondary: #9C9E93;
+  --border-subtle: rgba(234, 231, 223, 0.12);
+  --border-strong: rgba(234, 231, 223, 0.26);
+  --shadow-editorial: 0 14px 36px -18px rgba(0, 0, 0, 0.55);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.35s ease, color 0.35s ease;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono-label {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  /* Accessible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--accent-deep);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle paper grain overlay for editorial warmth */
+.editorial-grain {
+  background-image: radial-gradient(rgba(37, 40, 35, 0.045) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.dark .editorial-grain {
+  background-image: radial-gradient(rgba(234, 231, 223, 0.035) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Custom cursor active only on fine-pointer desktop when enabled */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+}
